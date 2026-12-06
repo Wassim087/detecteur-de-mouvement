@@ -9,11 +9,11 @@ Projet final du cours 420-314 Plateformes embarquées (automne 2026), sur Arduin
 
 ## Description
 
-Le système surveille une pièce. Dès qu'il détecte un mouvement ou que l'aimant de la porte se détache, le buzzer sonne. Pour l'arrêter, il faut entrer le bon code à 4 chiffres avec un potentiomètre et un bouton, en moins de 50 secondes et avec 5 essais au maximum. L'écran LCD affiche le temps et les essais qui restent, ainsi qu'un indice après chaque essai raté.
+Le système surveille une pièce. Dès qu'il détecte un mouvement, que la porte s'ouvre (l'aimant s'éloigne du capteur) ou qu'une lumière s'allume, le buzzer sonne. Pour l'arrêter, il faut entrer le bon code à 4 chiffres avec un potentiomètre et un bouton, en moins de 50 secondes et avec 5 essais au maximum. L'écran LCD affiche le temps et les essais qui restent, ainsi qu'un indice après chaque essai raté.
 
 ## Livrables
 
-- **Livrable 1 — Choix de projet et plan de projet :** [detecteur-de-mouvement.pdf](detecteur-de-mouvement.pdf)
+- **Livrable 1 — Choix de projet et plan de projet :** [detecteur-de-mouvement.pdf](detecteur-de-mouvement.pdf) (mis à jour le 6 décembre 2026 avec les changements du livrable 2)
 - **Livrable 2 — Prototype des entrées et sorties :** voir la section [Livrable 2](#livrable-2--prototype-des-entrées-et-sorties) ci-dessous
 
 ## Livrable 2 — Prototype des entrées et sorties
