@@ -9,12 +9,21 @@ Projet final du cours 420-314 Plateformes embarquées (automne 2026), sur Arduin
 
 ## Description
 
-Le système surveille une pièce. Dès qu'il détecte un mouvement, que la porte s'ouvre (l'aimant s'éloigne du capteur) ou qu'une lumière s'allume, le buzzer sonne. Pour l'arrêter, il faut entrer le bon code à 4 chiffres avec un potentiomètre et un bouton, en moins de 50 secondes et avec 5 essais au maximum. L'écran LCD affiche le temps et les essais qui restent, ainsi qu'un indice après chaque essai raté.
+Le système surveille une pièce. Dès qu'il détecte un mouvement ou que la porte s'ouvre (l'aimant s'éloigne du capteur), le buzzer sonne. Pour l'arrêter, il faut entrer le bon code à 4 chiffres avec un potentiomètre et un bouton, en moins de 50 secondes et avec 5 essais au maximum. L'écran LCD affiche le temps et les essais qui restent.
+
+## Utilisation
+
+- **Code secret : `6258`** (la constante `CODE_SECRET`, au début de [`main.py`](main.py)).
+- **Démarrer :** brancher la carte. `main.py` démarre tout seul. L'écran affiche `Demarre` et compte 15 secondes, puis le système s'arme (`Systeme arme`, DEL RGB bleue).
+- **Entrer le code pendant le décompte :** tourner le potentiomètre du code pour choisir le chiffre (de 0 à 9) qui clignote dans la case active, puis appuyer sur le bouton pour le valider. Après le 4e chiffre, le code est vérifié.
+- **Bon code :** `Desarme` (DEL RGB verte). Un appui sur le bouton réarme le système après 10 secondes (`Armement`).
+- **Mauvais code :** un bip grave et un essai de moins. Après 5 mauvais codes, ou après 50 secondes, l'alarme sonne pendant 30 secondes, puis le système se réarme tout seul.
 
 ## Livrables
 
 - **Livrable 1 — Choix de projet et plan de projet :** [detecteur-de-mouvement.pdf](detecteur-de-mouvement.pdf) (mis à jour le 6 décembre 2026 avec les changements du livrable 2)
 - **Livrable 2 — Prototype des entrées et sorties :** voir la section [Livrable 2](#livrable-2--prototype-des-entrées-et-sorties) ci-dessous
+- **Livrable 3 — Intégration :** le programme principal [`main.py`](main.py) (voir [Utilisation](#utilisation) ci-dessus)
 
 ## Livrable 2 — Prototype des entrées et sorties
 
@@ -132,6 +141,35 @@ Toujours brancher les fils quand le câble USB est débranché.
 - Fichiers utilisés **sans modification** : `lcd_api.py` et `esp32_gpio_lcd.py`.
 - Licence MIT : voir [`LICENSE-python_lcd.txt`](LICENSE-python_lcd.txt).
 
+## Livrable 3 — Changements depuis le livrable 2
+
+| Avant | Maintenant | Pourquoi |
+|---|---|---|
+| Capteur de lumière TEMT6000 sur A1, 3e déclencheur | Retiré | Accepté par le prof le 9 décembre 2026. L'entrée analogique du projet est maintenant le potentiomètre du code (A0, lu avec l'ADC). |
+| Indice ↑, ↓ et ✓ après un mauvais code | Plus d'indice : après un mauvais code, les cases se vident | Choix de l'équipe. |
+| Attente de 60 s au démarrage | 15 s | Choix de l'équipe. La fiche Keyestudio du PIR demande d'attendre 5 à 10 s après l'allumage avant qu'il soit fiable : 15 s suffisent. |
+| Le PIR déclenche dès qu'il passe à 1 | Il doit rester à 1 pendant 3,5 s de suite | Pendant nos tests, un tout petit geste suffisait à déclencher le décompte. Selon la fiche Keyestudio, après une seule détection, la sortie reste à 1 pendant 2,3 à 3 s : avec 3,5 s, une seule détection ne suffit pas, il faut un mouvement qui continue. |
+| Capteur Hall à tester au livrable 3 | Testé avec un aimant de frigo : il détecte l'aimant posé contre le tube en verre | C'est un interrupteur à lame souple (reed) : l'aimant ferme le contact. |
+
+### Gestion des erreurs et des situations anormales
+
+| Situation | Ce que fait le système |
+|---|---|
+| Porte ouverte pendant l'attente (démarrage ou réarmement) | L'écran affiche `Porte` / `ouverte`, et l'attente recommence quand la porte se referme. On ne peut pas armer le système avec la porte ouverte. |
+| Fil du capteur Hall coupé ou débranché | La résistance de tirage (`PULL_UP`) donne 1, comme une porte ouverte : le décompte se déclenche. Couper un fil ne peut pas faire taire l'alarme. |
+| PIR débranché | La résistance de tirage (`PULL_DOWN`) donne 0, comme « pas de mouvement » : pas de fausse alarme, et la porte est encore surveillée. |
+| Petit geste devant le PIR | Ignoré : le PIR doit rester à 1 pendant 3,5 s de suite. |
+| Contact de la porte qui clignote (aimant faible ou mal placé) | Ignoré : la porte doit rester ouverte pendant 0,5 s de suite. |
+| Bouton qui tremble quand on le tient | Ignoré : un appui compte seulement si le bouton était relâché depuis au moins 0,3 s. |
+| Valeur du potentiomètre hors plage | Le chiffre est ramené entre 0 et 9 (`min` et `max`). |
+| Délai dépassé (50 s sans le bon code) | L'alarme sonne. |
+| Mauvais code | Bip grave et un essai de moins. Après 5 mauvais codes, l'alarme sonne. |
+| Pilote de l'écran absent sur la carte | Message `ERREUR ecran` dans la console. L'alarme fonctionne sans écran (DEL RGB, petite DEL et buzzer). |
+| Erreur inattendue pendant la boucle | Message `ERREUR` dans la console, `Erreur` à l'écran et son coupé, puis le système se réarme (10 s). Le programme ne plante pas et ne se désarme jamais. |
+| Arrêt avec `Ctrl + C` | Le buzzer, les DEL et l'écran sont éteints un par un : si l'un échoue, les autres s'éteignent quand même. |
+
+**Limites :** le programme ne peut pas savoir si l'écran est débranché (R/W est relié à GND, l'écran ne répond jamais). Un PIR débranché donne la même valeur que « pas de mouvement ».
+
 ## Utilisation de l'IA
 
 - **Claude (Anthropic), dans Claude Code :** aide pour mettre en forme le plan du livrable 1 (diagrammes et tableaux), vérifier la correspondance avec l'énoncé et proposer une attribution des broches. L'équipe a choisi le projet, son fonctionnement et le matériel, puis elle a relu et validé chaque section.
@@ -176,7 +214,8 @@ Les liens ont été consultés le 6 décembre 2026. Pour chaque source, on indiq
    - « Connection Diagram » : la sortie est une tension analogique qui monte quand la lumière augmente ; on peut l'alimenter en 3,3 V, avec des valeurs plus basses → branchement sur 3V3 (test 4).
 8. **Keyestudio**, *PIR Motion Sensor* (Ks0052) : <https://wiki.keyestudio.com/Ks0052_keyestudio_PIR_Motion_Sensor>
    - **Utilité :** brancher le PIR sans danger et comprendre pourquoi « plus de mouvement » arrive quelques secondes après.
-   - « Parameters » : alimentation de 3,3 V à 18 V, sortie haute à 3 V, sortie qui reste à 1 environ 2,3 à 3 s → branchement sur 3V3 et message « plus de mouvement » quelques secondes après (test 3).
+   - « Parameters » : alimentation de 3,3 V à 18 V, sortie haute à 3 V, sortie qui reste à 1 environ 2,3 à 3 s → branchement sur 3V3 et message « plus de mouvement » quelques secondes après (test 3) ; confirmation du mouvement pendant 3,5 s (livrable 3).
+   - « Introduction », « Special note » 5 : attendre 5 à 10 s après l'allumage avant de tester → attente de 15 s au démarrage (livrable 3).
 9. **Keyestudio**, *Hall Magnetic Sensor* (Ks0020) : <https://wiki.keyestudio.com/Ks0020_keyestudio_Hall_Magnetic_Sensor>
    - **Utilité :** savoir que ce capteur est numérique, ce qui a changé le plan.
    - « Introduction » : la sortie est numérique (marche/arrêt) → changement du plan, capteur Hall numérique ([Changements depuis le plan](#changements-depuis-le-plan-livrable-1)).
