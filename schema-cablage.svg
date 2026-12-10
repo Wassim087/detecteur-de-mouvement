@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="940" viewBox="0 0 1200 940" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1200" height="940" fill="#ffffff"/>
+<text x="600" y="34" font-size="22" font-weight="bold" text-anchor="middle" fill="#111">Schéma de câblage — Détecteur de mouvement à code</text>
+<text x="600" y="58" font-size="13" text-anchor="middle" fill="#555">Arduino Nano ESP32 (vue de dessus, USB en haut) · MicroPython</text>
+<rect x="635" y="78" width="70" height="26" rx="4" fill="#bbb" stroke="#333"/>
+<text x="670" y="96" font-size="12" text-anchor="middle" fill="#111">USB-C</text>
+<rect x="560" y="104" width="220" height="632" rx="10" fill="#1f5f8b" stroke="#0e3550" stroke-width="2"/>
+<text x="670" y="412" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">Arduino</text>
+<text x="670" y="434" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">Nano ESP32</text>
+<circle cx="560" cy="140" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="145" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">D13</text>
+<circle cx="560" cy="180" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="185" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">3V3</text>
+<circle cx="560" cy="220" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="225" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">B0</text>
+<circle cx="560" cy="260" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="265" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">A0</text>
+<circle cx="560" cy="300" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="305" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">A1</text>
+<circle cx="560" cy="340" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="345" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">A2</text>
+<circle cx="560" cy="380" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="385" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">A3</text>
+<circle cx="560" cy="420" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="425" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">A4</text>
+<circle cx="560" cy="460" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="465" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">A5</text>
+<circle cx="560" cy="500" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="505" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">A6</text>
+<circle cx="560" cy="540" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="545" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">A7</text>
+<circle cx="560" cy="580" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="585" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">VBUS</text>
+<circle cx="560" cy="620" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="625" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">B1</text>
+<circle cx="560" cy="660" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="665" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">GND</text>
+<circle cx="560" cy="700" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="572" y="705" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">VIN</text>
+<circle cx="780" cy="140" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="145" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">D12</text>
+<circle cx="780" cy="180" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="185" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">D11</text>
+<circle cx="780" cy="220" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="225" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">D10</text>
+<circle cx="780" cy="260" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="265" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">D9</text>
+<circle cx="780" cy="300" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="305" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">D8</text>
+<circle cx="780" cy="340" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="345" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">D7</text>
+<circle cx="780" cy="380" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="385" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">D6</text>
+<circle cx="780" cy="420" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="425" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">D5</text>
+<circle cx="780" cy="460" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="465" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">D4</text>
+<circle cx="780" cy="500" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="505" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">D3</text>
+<circle cx="780" cy="540" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="545" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">D2</text>
+<circle cx="780" cy="580" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="585" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">GND</text>
+<circle cx="780" cy="620" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="625" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">RST</text>
+<circle cx="780" cy="660" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="665" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">RX0</text>
+<circle cx="780" cy="700" r="6" fill="#e8c547" stroke="#7a6512"/>
+<text x="768" y="705" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">TX1</text>
+<line x1="560" y1="180" x2="520" y2="180" stroke="#d62728" stroke-width="3"/>
+<text x="514" y="185" font-size="13" text-anchor="end" fill="#d62728" font-weight="bold">→ bande + (3,3 V)</text>
+<line x1="560" y1="660" x2="520" y2="660" stroke="#1f4fd6" stroke-width="3"/>
+<text x="514" y="665" font-size="13" text-anchor="end" fill="#1f4fd6" font-weight="bold">→ bande − (GND)</text>
+<line x1="560" y1="580" x2="520" y2="580" stroke="#8e44ad" stroke-width="3"/>
+<text x="514" y="585" font-size="13" text-anchor="end" fill="#8e44ad" font-weight="bold">→ écran broche 2 (5 V)</text>
+<line x1="780" y1="580" x2="820" y2="580" stroke="#1f4fd6" stroke-width="3"/>
+<text x="826" y="585" font-size="13" text-anchor="start" fill="#1f4fd6" font-weight="bold">→ bande − (GND)</text>
+<rect x="860" y="243" width="320" height="34" rx="6" fill="#f6f7f9" stroke="#333" stroke-width="1.5"/>
+<text x="894" y="259" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Capteur « Hall » Keyestudio Ks0020</text>
+<text x="894" y="273" font-size="11" text-anchor="start" fill="#444">interrupteur à lame + aimant (porte)   ·   V → +   G → −</text>
+<text x="868" y="265" font-size="13" text-anchor="start" fill="#111" font-weight="bold">S</text>
+<line x1="780" y1="260" x2="860" y2="260" stroke="#0b6e2b" stroke-width="3"/>
+<circle cx="780" cy="260" r="4" fill="#0b6e2b"/>
+<circle cx="860" cy="260" r="4" fill="#0b6e2b"/>
+<rect x="860" y="283" width="320" height="34" rx="6" fill="#f6f7f9" stroke="#333" stroke-width="1.5"/>
+<text x="894" y="299" font-size="13" text-anchor="start" fill="#111" font-weight="bold">DEL blanche « armé »</text>
+<text x="894" y="313" font-size="11" text-anchor="start" fill="#444">sortie numérique   ·   V → +   G → −</text>
+<text x="868" y="305" font-size="13" text-anchor="start" fill="#111" font-weight="bold">S</text>
+<line x1="780" y1="300" x2="860" y2="300" stroke="#7f7f7f" stroke-width="3"/>
+<circle cx="780" cy="300" r="4" fill="#7f7f7f"/>
+<circle cx="860" cy="300" r="4" fill="#7f7f7f"/>
+<rect x="860" y="323" width="320" height="34" rx="6" fill="#f6f7f9" stroke="#333" stroke-width="1.5"/>
+<text x="894" y="339" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Buzzer passif</text>
+<text x="894" y="353" font-size="11" text-anchor="start" fill="#444">sortie PWM   ·   V → +   G → −</text>
+<text x="868" y="345" font-size="13" text-anchor="start" fill="#111" font-weight="bold">S</text>
+<line x1="780" y1="340" x2="860" y2="340" stroke="#ff7f0e" stroke-width="3"/>
+<circle cx="780" cy="340" r="4" fill="#ff7f0e"/>
+<circle cx="860" cy="340" r="4" fill="#ff7f0e"/>
+<rect x="860" y="363" width="320" height="34" rx="6" fill="#f6f7f9" stroke="#333" stroke-width="1.5"/>
+<text x="894" y="379" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Bouton-poussoir</text>
+<text x="894" y="393" font-size="11" text-anchor="start" fill="#444">valider un chiffre / réarmer   ·   V → +   G → −</text>
+<text x="868" y="385" font-size="13" text-anchor="start" fill="#111" font-weight="bold">S</text>
+<line x1="780" y1="380" x2="860" y2="380" stroke="#17becf" stroke-width="3"/>
+<circle cx="780" cy="380" r="4" fill="#17becf"/>
+<circle cx="860" cy="380" r="4" fill="#17becf"/>
+<rect x="860" y="403" width="320" height="34" rx="6" fill="#f6f7f9" stroke="#333" stroke-width="1.5"/>
+<text x="894" y="419" font-size="13" text-anchor="start" fill="#111" font-weight="bold">PIR (Keyestudio Ks0052)</text>
+<text x="894" y="433" font-size="11" text-anchor="start" fill="#444">mouvement   ·   V → +   G → −</text>
+<text x="868" y="425" font-size="13" text-anchor="start" fill="#111" font-weight="bold">S</text>
+<line x1="780" y1="420" x2="860" y2="420" stroke="#9467bd" stroke-width="3"/>
+<circle cx="780" cy="420" r="4" fill="#9467bd"/>
+<circle cx="860" cy="420" r="4" fill="#9467bd"/>
+<rect x="860" y="438" width="320" height="124" rx="6" fill="#f6f7f9" stroke="#333" stroke-width="1.5"/>
+<text x="980" y="486" font-size="13" text-anchor="start" fill="#111" font-weight="bold">DEL RGB Keyestudio</text>
+<text x="980" y="502" font-size="11" text-anchor="start" fill="#444">anode commune</text>
+<text x="980" y="518" font-size="11" text-anchor="start" fill="#d62728">V → bande + (3,3 V)</text>
+<text x="980" y="534" font-size="11" text-anchor="start" fill="#444">ordre sur le module : V, B, R, G</text>
+<text x="868" y="465" font-size="13" text-anchor="start" fill="#111" font-weight="bold">B</text>
+<line x1="780" y1="460" x2="860" y2="460" stroke="#1f77b4" stroke-width="3"/>
+<circle cx="780" cy="460" r="4" fill="#1f77b4"/>
+<circle cx="860" cy="460" r="4" fill="#1f77b4"/>
+<text x="868" y="505" font-size="13" text-anchor="start" fill="#111" font-weight="bold">G</text>
+<line x1="780" y1="500" x2="860" y2="500" stroke="#2ca02c" stroke-width="3"/>
+<circle cx="780" cy="500" r="4" fill="#2ca02c"/>
+<circle cx="860" cy="500" r="4" fill="#2ca02c"/>
+<text x="868" y="545" font-size="13" text-anchor="start" fill="#111" font-weight="bold">R</text>
+<line x1="780" y1="540" x2="860" y2="540" stroke="#d62728" stroke-width="3"/>
+<circle cx="780" cy="540" r="4" fill="#d62728"/>
+<circle cx="860" cy="540" r="4" fill="#d62728"/>
+<line x1="780" y1="180" x2="820" y2="180" stroke="#8c564b" stroke-width="3"/>
+<text x="826" y="185" font-size="13" text-anchor="start" fill="#8c564b" font-weight="bold">→ écran broche 6 (E)</text>
+<line x1="780" y1="220" x2="820" y2="220" stroke="#8c564b" stroke-width="3"/>
+<text x="826" y="225" font-size="13" text-anchor="start" fill="#8c564b" font-weight="bold">→ écran broche 4 (RS)</text>
+<rect x="30" y="230" width="270" height="340" rx="6" fill="#eef6ee" stroke="#333" stroke-width="1.5"/>
+<text x="42" y="254" font-size="14" text-anchor="start" fill="#111" font-weight="bold">Écran LCD 0802A (8 × 2)</text>
+<text x="42" y="270" font-size="11" text-anchor="start" fill="#444">contrôleur HD44780, mode 4 bits</text>
+<text x="42" y="294" font-size="12" text-anchor="start" fill="#111">1  VSS  → bande − (GND)</text>
+<text x="42" y="312" font-size="12" text-anchor="start" fill="#111">2  VDD  → VBUS (5 V)</text>
+<text x="42" y="330" font-size="12" text-anchor="start" fill="#111">3  V0   → potentiomètre de contraste</text>
+<text x="42" y="348" font-size="12" text-anchor="start" fill="#111">4  RS   → D10</text>
+<text x="42" y="366" font-size="12" text-anchor="start" fill="#111">5  RW   → bande − (GND)</text>
+<text x="42" y="384" font-size="12" text-anchor="start" fill="#111">6  E    → D11</text>
+<text x="42" y="402" font-size="12" text-anchor="start" fill="#111">7 à 10  : rien (mode 4 bits)</text>
+<text x="42" y="425" font-size="12" text-anchor="start" fill="#111" font-weight="bold">11  D4   → A4</text>
+<line x1="300" y1="420" x2="560" y2="420" stroke="#8c564b" stroke-width="3"/>
+<circle cx="300" cy="420" r="4" fill="#8c564b"/>
+<circle cx="560" cy="420" r="4" fill="#8c564b"/>
+<text x="42" y="465" font-size="12" text-anchor="start" fill="#111" font-weight="bold">12  D5   → A5</text>
+<line x1="300" y1="460" x2="560" y2="460" stroke="#8c564b" stroke-width="3"/>
+<circle cx="300" cy="460" r="4" fill="#8c564b"/>
+<circle cx="560" cy="460" r="4" fill="#8c564b"/>
+<text x="42" y="505" font-size="12" text-anchor="start" fill="#111" font-weight="bold">13  D6   → A6</text>
+<line x1="300" y1="500" x2="560" y2="500" stroke="#8c564b" stroke-width="3"/>
+<circle cx="300" cy="500" r="4" fill="#8c564b"/>
+<circle cx="560" cy="500" r="4" fill="#8c564b"/>
+<text x="42" y="545" font-size="12" text-anchor="start" fill="#111" font-weight="bold">14  D7   → A7</text>
+<line x1="300" y1="540" x2="560" y2="540" stroke="#8c564b" stroke-width="3"/>
+<circle cx="300" cy="540" r="4" fill="#8c564b"/>
+<circle cx="560" cy="540" r="4" fill="#8c564b"/>
+<rect x="340" y="296" width="180" height="48" rx="6" fill="#f6f7f9" stroke="#333" stroke-width="1.5"/>
+<text x="364" y="314" font-size="12" text-anchor="start" fill="#111" font-weight="bold">Potentiomètre</text>
+<text x="364" y="329" font-size="11" text-anchor="start" fill="#444">contraste · V → +  G → −</text>
+<text x="348" y="331" font-size="12" text-anchor="start" fill="#111" font-weight="bold">S</text>
+<line x1="300" y1="326" x2="340" y2="326" stroke="#bcbd22" stroke-width="3"/>
+<circle cx="300" cy="326" r="4" fill="#bcbd22"/>
+<circle cx="340" cy="326" r="4" fill="#bcbd22"/>
+<rect x="340" y="238" width="180" height="44" rx="6" fill="#f6f7f9" stroke="#333" stroke-width="1.5"/>
+<text x="350" y="256" font-size="12" text-anchor="start" fill="#111" font-weight="bold">Potentiomètre du code</text>
+<text x="350" y="272" font-size="11" text-anchor="start" fill="#444">chiffre 0 à 9 · V → +  G → −</text>
+<text x="512" y="265" font-size="12" text-anchor="end" fill="#111" font-weight="bold">S</text>
+<line x1="520" y1="260" x2="560" y2="260" stroke="#e377c2" stroke-width="3"/>
+<circle cx="520" cy="260" r="4" fill="#e377c2"/>
+<circle cx="560" cy="260" r="4" fill="#e377c2"/>
+<rect x="30" y="770" width="1140" height="132" rx="6" fill="#fffbea" stroke="#333" stroke-width="1.5"/>
+<text x="46" y="796" font-size="14" text-anchor="start" fill="#111" font-weight="bold">Alimentation</text>
+<text x="46" y="818" font-size="13" text-anchor="start" fill="#111">• 3V3 de la carte → bande + ;  GND → bande −.  Chaque module : V (ou +) → bande +,  G (ou −) → bande −.</text>
+<text x="46" y="840" font-size="13" text-anchor="start" fill="#111">• Seule la broche 2 de l'écran va sur VBUS (5 V). R/W (broche 5) est sur GND : l'écran ne renvoie jamais 5 V vers la carte.</text>
+<text x="46" y="862" font-size="13" text-anchor="start" fill="#111">• Toutes les autres pièces sont en 3,3 V : les broches de l'ESP32 n'acceptent pas plus de 3,3 V.</text>
+<text x="46" y="882" font-size="13" text-anchor="start" fill="#555">• Les points de couleur marquent un branchement. Le capteur de lumière (A1) du livrable 2 a été retiré.</text>
+</svg>

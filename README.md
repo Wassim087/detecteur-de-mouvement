@@ -7,9 +7,9 @@ Projet final du cours 420-314 Plateformes embarquées (automne 2026), sur Arduin
 - Wassim
 - Hussein
 
-## Description
+## But du projet
 
-Le système surveille une pièce. Dès qu'il détecte un mouvement ou que la porte s'ouvre (l'aimant s'éloigne du capteur), le buzzer sonne. Pour l'arrêter, il faut entrer le bon code à 4 chiffres avec un potentiomètre et un bouton, en moins de 50 secondes et avec 5 essais au maximum. L'écran LCD affiche le temps et les essais qui restent.
+Le but du projet est de protéger une pièce contre une intrusion, comme un petit système d'alarme de maison. Quand le système est armé, il surveille la pièce : dès qu'il détecte un mouvement ou que la porte s'ouvre (l'aimant s'éloigne du capteur), un décompte de 50 secondes commence et le buzzer sonne. Pour désarmer le système, la personne doit entrer le bon code à 4 chiffres avec un potentiomètre et un bouton, avec 5 essais au maximum. Si le temps finit ou si les 5 essais sont ratés, l'alarme se déclenche : une sirène et une lumière rouge qui clignote. L'écran LCD affiche le temps et les essais qui restent.
 
 ## Utilisation
 
@@ -19,11 +19,117 @@ Le système surveille une pièce. Dès qu'il détecte un mouvement ou que la por
 - **Bon code :** `Desarme` (DEL RGB verte). Un appui sur le bouton réarme le système après 10 secondes (`Armement`).
 - **Mauvais code :** un bip grave et un essai de moins. Après 5 mauvais codes, ou après 50 secondes, l'alarme sonne pendant 30 secondes, puis le système se réarme tout seul.
 
+## Matériel
+
+| Pièce | Rôle dans le projet | Broche |
+|---|---|---|
+| Arduino Nano ESP32 (ABX00083) | Microcontrôleur, MicroPython v1.29.0 | — |
+| PIR Motion Sensor, Keyestudio (Ks0052) | Capteur **numérique** : détecte un mouvement | D5 |
+| « Hall Magnetic Sensor », Keyestudio (Ks0020), et un aimant | Capteur **numérique** : porte fermée ou ouverte. Le module est en fait un interrupteur à lame souple (*reed*) : l'aimant ferme le contact | D9 |
+| Potentiomètre (module à 3 broches S, V, G) | Entrée **analogique** : choisir le chiffre du code (0 à 9) | A0 |
+| Bouton-poussoir, Keyestudio | Valider un chiffre, réarmer le système | D6 |
+| Buzzer passif, Keyestudio | Sortie **PWM** : son du décompte, bip d'erreur, sirène | D7 |
+| DEL blanche, Keyestudio (White LED Module) | Sortie **numérique** : système armé | D8 |
+| DEL RGB, Keyestudio (anode commune) | Couleur du mode | D2, D3, D4 |
+| Écran LCD 0802A (8 × 2, contrôleur HD44780) | **Composant nouveau** : temps, essais et code | D10, D11, A4 à A7 |
+| 2e potentiomètre | Contraste de l'écran | broche 3 de l'écran |
+| Breadboard, fils, câble USB-C | Montage et alimentation | — |
+
+## Branchements
+
+![Schéma de câblage](schema-cablage.svg)
+
+**Alimentation :** 3V3 de la carte → bande + ; GND → bande −. Chaque module : V (ou +) → bande +, G (ou −) → bande −. Seule la broche 2 de l'écran va sur VBUS (5 V).
+
+| Pièce | Broche du module → broche de la carte |
+|---|---|
+| PIR | S → **D5** |
+| Bouton | S → **D6** |
+| Buzzer passif | S → **D7** |
+| DEL blanche « armé » | S → **D8** |
+| Capteur « Hall » (porte) | S → **D9** |
+| DEL RGB | R → **D2**, G → **D3**, B → **D4**, V → bande + (anode commune). Sur le module, l'ordre des broches est V, B, R, G : il faut suivre les lettres |
+| Potentiomètre du code | S → **A0** |
+| Potentiomètre de contraste | S → broche 3 de l'écran |
+
+| Écran 0802A | Va à |
+|---|---|
+| 1 (VSS) | bande − (GND) |
+| 2 (VDD) | **VBUS** (5 V) |
+| 3 (V0) | S du potentiomètre de contraste |
+| 4 (RS) | **D10** |
+| 5 (RW) | bande − (GND) : l'écran ne fait que recevoir, il ne renvoie jamais 5 V vers la carte |
+| 6 (E) | **D11** |
+| 7 à 10 | rien (mode 4 bits) |
+| 11, 12, 13, 14 (D4 à D7) | **A4, A5, A6, A7** |
+
+**Sécurité électrique :** toutes les broches de l'ESP32 fonctionnent en 3,3 V (fiche Arduino, section 11.2). Tous les capteurs sont donc alimentés en 3,3 V. Il faut faire les branchements avec le USB débranché.
+
+## Installation et exécution
+
+1. Faire les branchements avec le USB **débranché** (voir le schéma ci-dessus).
+2. La carte doit avoir MicroPython (nous avons utilisé la version 1.29.0). Sur l'ordinateur : VS Code avec l'extension Pymakr.
+3. Ouvrir le dossier `detecteur-de-mouvement` dans VS Code, brancher la carte et la connecter dans Pymakr. Le terminal doit afficher `ttyACM0 / detecteur-de-mouvement`.
+4. Envoyer sur la carte **ces 3 fichiers, un à la fois** (clic droit sur le fichier → Pymakr → *Upload to device*) : `lcd_api.py`, `esp32_gpio_lcd.py` et `main.py`. Pendant nos tests, un envoi de tout le projet a effacé les fichiers déjà sur la carte : il a fallu renvoyer ces 3 fichiers.
+5. **Exécuter :** débrancher, puis rebrancher le USB. `main.py` démarre tout seul, sans VS Code (fonctionnement autonome). Pour voir les messages de la console, on peut aussi faire clic droit sur `main.py` → Pymakr → *Run file on device*.
+6. **Arrêter :** `Ctrl + C` dans le terminal Pymakr. Le programme éteint le buzzer, les DEL et l'écran.
+7. **Changer le code secret ou un délai :** modifier la constante au début de `main.py` (par exemple `CODE_SECRET` ou `DUREE_DECOMPTE`), puis renvoyer `main.py` sur la carte.
+
+## Fonctions principales
+
+Le programme est une **machine à états** : la variable `mode` contient le mode actuel, et le dictionnaire `MODES` associe chaque mode à sa fonction. La boucle principale fait seulement 2 choses : lire le bouton, puis appeler la fonction du mode actuel avec le temps écoulé depuis le début du mode. Il n'y a aucun `sleep` : les délais sont mesurés avec `ticks_ms()` et `ticks_diff()`.
+
+```mermaid
+stateDiagram-v2
+    [*] --> ATTENTE : branchement (15 s)
+    ATTENTE --> SURVEILLANCE : fin de l'attente, porte fermée
+    SURVEILLANCE --> DECOMPTE : mouvement (3,5 s) ou porte ouverte (0,5 s)
+    DECOMPTE --> DESARME : bon code
+    DECOMPTE --> ALARME : 5 mauvais codes ou 50 s
+    ALARME --> ATTENTE : après 30 s (réarmement, 10 s)
+    DESARME --> ATTENTE : bouton (réarmement, 10 s)
+```
+
+| Mode | Écran | DEL RGB | Son | DEL « armé » |
+|---|---|---|---|---|
+| ATTENTE | `Demarre` ou `Armement` / `Att:15s` (`Porte` / `ouverte` si la porte est ouverte) | blanche | — | éteinte |
+| SURVEILLANCE | `Systeme` / `arme` | bleue | — | allumée |
+| DECOMPTE | `T:50 E:5` / le code en cours (la case active clignote) | jaune | continu (1000 Hz), bip grave (200 Hz) après un mauvais code | allumée |
+| ALARME | `ALARME` / `Fin:30s` | rouge qui clignote | sirène (800 à 1300 Hz) | allumée |
+| DESARME | `Desarme` / `Btn=arme` | verte | — | éteinte |
+
+| Fonction | Rôle |
+|---|---|
+| `mode_attente`, `mode_surveillance`, `mode_decompte`, `mode_alarme`, `mode_desarme` | Une fonction par mode : elle lit les entrées, met l'écran à jour et décide du mode suivant |
+| `changer_mode` | Change de mode : note l'heure de départ et règle les sorties du nouveau mode (table `SORTIES` : DEL « armé », couleur, son) |
+| `attendre` | Lance une attente (`Demarre` 15 s, `Armement` 10 s ou `Erreur` 10 s) avant la surveillance |
+| `commencer_decompte`, `verifier_code`, `ligne_code` | Le code : remettre les 4 cases à zéro, comparer l'essai avec `CODE_SECRET`, construire la ligne du code avec la case qui clignote |
+| `lire_chiffre` | **Conversion** : valeur de l'ADC (0 à 4095) → chiffre de 0 à 9, ramené entre 0 et 9 |
+| `confirme`, `mouvement`, `porte_ouverte` | **Filtrage** : un capteur compte seulement s'il reste actif assez longtemps (PIR 3,5 s, porte 0,5 s) |
+| `bouton_appuye` | Détecte un appui (front 1 → 0) avec un anti-rebond de 0,3 s |
+| `afficher`, `secondes` | Écrire les 2 lignes de l'écran (seulement si elles ont changé) ; arrondir le temps qui reste en secondes |
+| `son`, `couleur` | Commander le buzzer (fréquence PWM) et la DEL RGB |
+| `reprendre_apres_erreur`, `eteindre_tout` | Gestion des erreurs : réarmer le système après une erreur ; tout éteindre à l'arrêt |
+
+**Trajet d'une donnée, du capteur à l'actionneur (exemple du PIR) :** le PIR met D5 à 1 → `mouvement()` appelle `confirme()`, qui vérifie que D5 reste à 1 pendant 3,5 s → `mode_surveillance()` appelle `commencer_decompte()` → `changer_mode("DECOMPTE")` lit la table `SORTIES` : la DEL « armé » reste allumée, la DEL RGB devient jaune et le buzzer joue 1000 Hz.
+
+## Limites connues
+
+- **Écran débranché :** le programme ne peut pas le savoir (R/W est relié à GND, l'écran ne répond jamais).
+- **PIR débranché :** il donne la même valeur que « pas de mouvement ». La porte est quand même surveillée.
+- **Champ du PIR :** il voit à 100° jusqu'à 3 ou 4 m (fiche Keyestudio), et même à travers certains plastiques. Dans la maquette, il doit regarder l'intérieur de la pièce, sinon il voit les personnes autour.
+- **Aimant :** notre aimant (un aimant de frigo) est faible. Il doit être tout près du tube en verre du capteur pour fermer le contact.
+- **Potentiomètre :** à la frontière entre deux chiffres, la valeur peut hésiter (bruit de l'ADC). Il faut regarder le chiffre qui clignote avant d'appuyer.
+- **Code secret :** il est écrit dans `main.py`. Pour le changer, il faut modifier le code et le renvoyer sur la carte.
+- **Plus de calibration :** depuis le retrait du capteur de lumière, aucune donnée n'est calibrée. Les données sont traitées par conversion (potentiomètre) et par filtrage (PIR, porte, bouton).
+- **Alimentation :** seulement par le USB. Après une coupure, le système redémarre seul et se réarme après 15 s.
+
 ## Livrables
 
 - **Livrable 1 — Choix de projet et plan de projet :** [detecteur-de-mouvement.pdf](detecteur-de-mouvement.pdf) (mis à jour le 6 décembre 2026 avec les changements du livrable 2)
 - **Livrable 2 — Prototype des entrées et sorties :** voir la section [Livrable 2](#livrable-2--prototype-des-entrées-et-sorties) ci-dessous
-- **Livrable 3 — Intégration :** le programme principal [`main.py`](main.py) (voir [Utilisation](#utilisation) ci-dessus)
+- **Livrable 3 — Intégration :** le programme principal [`main.py`](main.py) (voir [Utilisation](#utilisation) ci-dessus et la section [Livrable 3](#livrable-3--changements-depuis-le-livrable-2) ci-dessous)
+- **Livrable 4 — Remise finale :** ce README (matériel, branchements, installation, fonctions principales, limites), le [schéma de câblage](schema-cablage.svg), le [journal de contribution](journal-contribution.md) et la maquette, présentée au prof le 10 décembre
 
 ## Livrable 2 — Prototype des entrées et sorties
 
@@ -174,10 +280,15 @@ Toujours brancher les fils quand le câble USB est débranché.
 
 - **Claude (Anthropic), dans Claude Code :** aide pour mettre en forme le plan du livrable 1 (diagrammes et tableaux), vérifier la correspondance avec l'énoncé et proposer une attribution des broches. L'équipe a choisi le projet, son fonctionnement et le matériel, puis elle a relu et validé chaque section.
 - **Livrable 2, Claude (Anthropic), dans Claude Code :** j'ai utilisé Claude pour m'aider à écrire le code des tests, à les vérifier dans un simulateur, à choisir les broches de l'écran parallèle, à analyser les mesures et à rédiger cette section du README. J'ai fait moi-même les montages et les tests sur la vraie carte, j'ai mesuré les valeurs du capteur de lumière et j'ai choisi l'affichage de l'indice. Ensuite, j'ai relu et validé le code et le texte. — Wassim
+- **Livrables 3 et 4, Claude (Anthropic), dans Claude Code :** Claude a écrit le programme principal `main.py` à partir de notre plan et l'a vérifié dans un simulateur. Pendant nos tests sur la vraie carte, il a lu la console pour nous aider à trouver les problèmes (un fil 3V3 mal placé, un bouton qui tremble, un PIR trop sensible) et il a corrigé le code. Il a aussi rédigé ce README, le schéma de câblage et un brouillon du journal de contribution. Nous avons fait les branchements et tous les tests sur la vraie carte, et nous avons choisi les changements (retrait du capteur de lumière avec l'accord du prof, retrait des indices, démarrage en 15 s). J'ai relu le code et le texte, et je peux expliquer chaque fonction. — Wassim
+
+## Journal de contribution
+
+Voir [`journal-contribution.md`](journal-contribution.md).
 
 ## Sources
 
-Les liens ont été consultés le 6 décembre 2026. Pour chaque source, on indique son utilité, l'endroit précis utilisé et ce qu'on en a tiré.
+Les liens ont été consultés entre le 6 et le 9 décembre 2026. Pour chaque source, on indique son utilité, l'endroit précis utilisé et ce qu'on en a tiré.
 
 1. **Énoncé** « Épreuve finale – Système embarqué interactif », 420-314, automne 2026 (version du 18 novembre 2026).
    - **Utilité :** savoir exactement ce que le livrable 2 et le README doivent contenir.
@@ -216,6 +327,8 @@ Les liens ont été consultés le 6 décembre 2026. Pour chaque source, on indiq
    - **Utilité :** brancher le PIR sans danger et comprendre pourquoi « plus de mouvement » arrive quelques secondes après.
    - « Parameters » : alimentation de 3,3 V à 18 V, sortie haute à 3 V, sortie qui reste à 1 environ 2,3 à 3 s → branchement sur 3V3 et message « plus de mouvement » quelques secondes après (test 3) ; confirmation du mouvement pendant 3,5 s (livrable 3).
    - « Introduction », « Special note » 5 : attendre 5 à 10 s après l'allumage avant de tester → attente de 15 s au démarrage (livrable 3).
+   - « Parameters » : angle de détection de 100°, distance de 3 à 4 m → limite du champ du PIR ([Limites connues](#limites-connues)).
 9. **Keyestudio**, *Hall Magnetic Sensor* (Ks0020) : <https://wiki.keyestudio.com/Ks0020_keyestudio_Hall_Magnetic_Sensor>
    - **Utilité :** savoir que ce capteur est numérique, ce qui a changé le plan.
    - « Introduction » : la sortie est numérique (marche/arrêt) → changement du plan, capteur Hall numérique ([Changements depuis le plan](#changements-depuis-le-plan-livrable-1)).
+   - « Sample Code » : quand l'aimant est proche, la sortie S est à LOW (0) → `AIMANT_PROCHE = 0` dans `main.py` (livrable 3).
